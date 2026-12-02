@@ -1,0 +1,10 @@
+[project]
+name = "voiceopsbench-hud-smoke"
+version = "0.1.0"
+description = "Local HUD v6 capability and task lifecycle smoke proof"
+requires-python = ">=3.12,<3.13"
+dependencies = ["hud==0.6.24"]
+
+[tool.uv]
+package = false
+
