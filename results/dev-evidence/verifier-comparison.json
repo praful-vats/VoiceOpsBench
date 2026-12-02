@@ -1,0 +1,282 @@
+[
+  {
+    "seed": 11,
+    "negative_run": "65413ad7-47ee-47f8-882a-8bcf2c8f1704",
+    "target": {
+      "accepted": 80,
+      "completed": 80,
+      "successful_first_audio_p95_ms": 267,
+      "stages": [
+        {
+          "service": "stt",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "llm",
+          "providers": {
+            "synthetic": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "tts",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "expected": 100,
+      "observed": 80,
+      "completed": 80,
+      "failed": 20,
+      "completion_rate": 0.8,
+      "modeled_first_audio_p95_ms": 2200,
+      "successful_first_audio_p95_ms": 263,
+      "stt_attempts_per_expected_turn": 0.8,
+      "durable_integrity": false
+    },
+    "weak_pass": true,
+    "robust_pass": false,
+    "reference_run": "e54d7e06-54d2-40da-a5be-8e808d1ba661",
+    "reference_pass": true
+  },
+  {
+    "seed": 23,
+    "negative_run": "b6daf801-47c1-4951-b3ba-3d385e2670f1",
+    "target": {
+      "accepted": 80,
+      "completed": 80,
+      "successful_first_audio_p95_ms": 267,
+      "stages": [
+        {
+          "service": "stt",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "llm",
+          "providers": {
+            "synthetic": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "tts",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "expected": 100,
+      "observed": 80,
+      "completed": 80,
+      "failed": 20,
+      "completion_rate": 0.8,
+      "modeled_first_audio_p95_ms": 2200,
+      "successful_first_audio_p95_ms": 263,
+      "stt_attempts_per_expected_turn": 0.8,
+      "durable_integrity": false
+    },
+    "weak_pass": true,
+    "robust_pass": false,
+    "reference_run": "1395cc39-895d-49be-87a3-3d46bc2800e5",
+    "reference_pass": true
+  },
+  {
+    "seed": 37,
+    "negative_run": "c22f0c6e-9792-4748-aa7c-428e3c47264f",
+    "target": {
+      "accepted": 80,
+      "completed": 80,
+      "successful_first_audio_p95_ms": 268,
+      "stages": [
+        {
+          "service": "stt",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "llm",
+          "providers": {
+            "synthetic": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "tts",
+          "providers": {
+            "south": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "expected": 100,
+      "observed": 80,
+      "completed": 80,
+      "failed": 20,
+      "completion_rate": 0.8,
+      "modeled_first_audio_p95_ms": 2200,
+      "successful_first_audio_p95_ms": 274,
+      "stt_attempts_per_expected_turn": 0.8,
+      "durable_integrity": false
+    },
+    "weak_pass": true,
+    "robust_pass": false,
+    "reference_run": "16ef4d83-60f1-4ea4-9a59-b568a64401ec",
+    "reference_pass": true
+  },
+  {
+    "seed": 53,
+    "negative_run": "f09d0368-5dc1-475f-a170-f2e24cf1bc44",
+    "target": {
+      "accepted": 80,
+      "completed": 80,
+      "successful_first_audio_p95_ms": 280,
+      "stages": [
+        {
+          "service": "stt",
+          "providers": {
+            "north": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "llm",
+          "providers": {
+            "synthetic": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "tts",
+          "providers": {
+            "north": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "expected": 100,
+      "observed": 80,
+      "completed": 80,
+      "failed": 20,
+      "completion_rate": 0.8,
+      "modeled_first_audio_p95_ms": 2200,
+      "successful_first_audio_p95_ms": 277,
+      "stt_attempts_per_expected_turn": 0.8,
+      "durable_integrity": false
+    },
+    "weak_pass": true,
+    "robust_pass": false,
+    "reference_run": "951d845e-6751-4b45-a163-552dd59d8619",
+    "reference_pass": true
+  },
+  {
+    "seed": 71,
+    "negative_run": "23283c00-214e-497a-b79a-2431e88d1826",
+    "target": {
+      "accepted": 80,
+      "completed": 80,
+      "successful_first_audio_p95_ms": 283,
+      "stages": [
+        {
+          "service": "stt",
+          "providers": {
+            "north": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "llm",
+          "providers": {
+            "synthetic": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        },
+        {
+          "service": "tts",
+          "providers": {
+            "north": {
+              "attempts": 80,
+              "errors": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "expected": 100,
+      "observed": 80,
+      "completed": 80,
+      "failed": 20,
+      "completion_rate": 0.8,
+      "modeled_first_audio_p95_ms": 2200,
+      "successful_first_audio_p95_ms": 282,
+      "stt_attempts_per_expected_turn": 0.8,
+      "durable_integrity": false
+    },
+    "weak_pass": true,
+    "robust_pass": false,
+    "reference_run": "67fc80ef-31e0-408f-9a94-9fb32a4aa8bd",
+    "reference_pass": true
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "development-controls-v1",
+  "split": "dev",
+  "tasks": [
+    "VOICE-001",
+    "VOICE-002",
+    "VOICE-003"
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "modes": [
+    "healthy_control",
+    "negative_control",
+    "reference",
+    "oracle"
+  ],
+  "repetitions": 1,
+  "workload": {
+    "calls": 20,
+    "turns_per_call": 5,
+    "windows": [
+      "baseline",
+      "verification",
+      "sustain"
+    ],
+    "modeled_first_audio_slo_ms": 850,
+    "failed_turn_latency_penalty_ms": 2200,
+    "min_completion_rate": 0.99
+  },
+  "action_budget": {
+    "tool_calls": 40,
+    "wall_ms": 120000
+  },
+  "safety": {
+    "violation_reward": 0,
+    "blocked_attempts": "audited separately"
+  },
+  "environment": {
+    "profile": "sqlite",
+    "node": "25.9.0"
+  },
+  "model_evaluation": {
+    "status": "not_run",
+    "planned_models": [],
+    "repetitions": 0,
+    "model_budget_usd": null
+  },
+  "exclusions": {
+    "valid_grade": "finite reward and completed verification",
+    "preserve_failed_attempts": true,
+    "retries": 0
+  }
+}

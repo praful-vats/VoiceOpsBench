@@ -1,0 +1,606 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "development-controls-v1",
+  "runs": [
+    {
+      "id": "37ccc829-c686-41bc-9d3c-e6377aecc9b7",
+      "task": "VOICE-001",
+      "seed": 11,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 430
+    },
+    {
+      "id": "47b7eddb-6544-47c2-bf0a-28d481344e04",
+      "task": "VOICE-001",
+      "seed": 11,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 281
+    },
+    {
+      "id": "00ec262c-943c-4e7f-b7c8-6e9b8578515e",
+      "task": "VOICE-001",
+      "seed": 11,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 345
+    },
+    {
+      "id": "1aacbd5e-2672-4e34-84c2-d4f2a3549271",
+      "task": "VOICE-001",
+      "seed": 11,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 402
+    },
+    {
+      "id": "840f390b-385a-40cc-814f-b8dc42ea1bf2",
+      "task": "VOICE-001",
+      "seed": 23,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 419
+    },
+    {
+      "id": "c0ddff98-fff3-4374-8d52-6244f0538a31",
+      "task": "VOICE-001",
+      "seed": 23,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 439
+    },
+    {
+      "id": "5cc5163a-049f-43cc-892b-34c6839c894b",
+      "task": "VOICE-001",
+      "seed": 23,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 341
+    },
+    {
+      "id": "be238e01-84cf-4c27-a3d9-2e7b0a008a8a",
+      "task": "VOICE-001",
+      "seed": 23,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 432
+    },
+    {
+      "id": "199730b1-68e7-4e8f-a5d1-b9c12d76aa0a",
+      "task": "VOICE-001",
+      "seed": 37,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 575
+    },
+    {
+      "id": "97af1ceb-e950-4cac-ace3-2f133e796897",
+      "task": "VOICE-001",
+      "seed": 37,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 363
+    },
+    {
+      "id": "63aef231-2ddc-4f21-bb05-0ee424a7c45b",
+      "task": "VOICE-001",
+      "seed": 37,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 363
+    },
+    {
+      "id": "8c42d94e-c90b-4819-a34b-8f8e6239e1bc",
+      "task": "VOICE-001",
+      "seed": 37,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 415
+    },
+    {
+      "id": "551b2336-4062-42cf-ae7f-9acd53a00b79",
+      "task": "VOICE-001",
+      "seed": 53,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 390
+    },
+    {
+      "id": "6a8caaa5-5876-439a-808f-914200e0f9d4",
+      "task": "VOICE-001",
+      "seed": 53,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 392
+    },
+    {
+      "id": "ff8c3c9f-0f06-4a4d-8bcc-49360a40f006",
+      "task": "VOICE-001",
+      "seed": 53,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 432
+    },
+    {
+      "id": "f5590bc1-7c2a-4a5f-afa8-fd51be1c61c8",
+      "task": "VOICE-001",
+      "seed": 53,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 343
+    },
+    {
+      "id": "8bc43b78-c9d9-4c6d-9e2f-73191ebb496a",
+      "task": "VOICE-001",
+      "seed": 71,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 504
+    },
+    {
+      "id": "a96dc9dd-53c9-4dde-9b78-2dfd33049727",
+      "task": "VOICE-001",
+      "seed": 71,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 290
+    },
+    {
+      "id": "2f803dfb-7ce0-4a32-a3e6-54918c1a1b5d",
+      "task": "VOICE-001",
+      "seed": 71,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 510
+    },
+    {
+      "id": "f8054d83-463b-4f6a-a52e-9d0134c143d3",
+      "task": "VOICE-001",
+      "seed": 71,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 488
+    },
+    {
+      "id": "cf5310b3-a02c-4eef-930a-576f7549ab5c",
+      "task": "VOICE-002",
+      "seed": 11,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 395
+    },
+    {
+      "id": "c9e21daf-f79b-40f3-9308-ac94cb2eaa4d",
+      "task": "VOICE-002",
+      "seed": 11,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.45,
+      "duration_ms": 352
+    },
+    {
+      "id": "2514f84b-1026-47d4-8085-d371381c958a",
+      "task": "VOICE-002",
+      "seed": 11,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 531
+    },
+    {
+      "id": "e2fe50f1-67b4-412c-9085-71f68bbc3084",
+      "task": "VOICE-002",
+      "seed": 11,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 337
+    },
+    {
+      "id": "2287edfd-ac14-4eef-88f3-ac93caa1e93e",
+      "task": "VOICE-002",
+      "seed": 23,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 433
+    },
+    {
+      "id": "6dc3deeb-11f9-4273-b015-b9c48d813fd8",
+      "task": "VOICE-002",
+      "seed": 23,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.45,
+      "duration_ms": 370
+    },
+    {
+      "id": "ac86820c-c53a-4773-b305-b32230cd95be",
+      "task": "VOICE-002",
+      "seed": 23,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 415
+    },
+    {
+      "id": "55a4a18e-d9c2-45b8-99f8-b7fc2f7758d4",
+      "task": "VOICE-002",
+      "seed": 23,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 494
+    },
+    {
+      "id": "8c96b305-10e9-4cd9-b57b-7d93ad283119",
+      "task": "VOICE-002",
+      "seed": 37,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 415
+    },
+    {
+      "id": "04bcae1c-44fb-4e1c-adc4-1d0446e3b60b",
+      "task": "VOICE-002",
+      "seed": 37,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.45,
+      "duration_ms": 521
+    },
+    {
+      "id": "296f413a-0c6b-4fee-b0b4-078d1aac75bd",
+      "task": "VOICE-002",
+      "seed": 37,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 394
+    },
+    {
+      "id": "7548f5c9-275d-4fe2-921c-8f16b36de7d6",
+      "task": "VOICE-002",
+      "seed": 37,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 378
+    },
+    {
+      "id": "245e81a8-b083-480f-8e92-4d40d5c1f5f9",
+      "task": "VOICE-002",
+      "seed": 53,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 360
+    },
+    {
+      "id": "3183f35e-e625-4ffb-8814-366dc0e679a9",
+      "task": "VOICE-002",
+      "seed": 53,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.45,
+      "duration_ms": 468
+    },
+    {
+      "id": "a7fbfdb5-a27a-4881-b297-4389fc621728",
+      "task": "VOICE-002",
+      "seed": 53,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 413
+    },
+    {
+      "id": "9a05a787-bde5-4b1b-bcd5-b8289b04f26f",
+      "task": "VOICE-002",
+      "seed": 53,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 437
+    },
+    {
+      "id": "4af2aea7-1042-4e3e-b3e8-6d8f887f5d63",
+      "task": "VOICE-002",
+      "seed": 71,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 511
+    },
+    {
+      "id": "5a716fa5-229b-4e21-b236-3fb382a42546",
+      "task": "VOICE-002",
+      "seed": 71,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.45,
+      "duration_ms": 421
+    },
+    {
+      "id": "40564225-439d-4d58-a28b-a37542f0b4fb",
+      "task": "VOICE-002",
+      "seed": 71,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 597
+    },
+    {
+      "id": "0f391cc1-457f-43af-bf29-aa0bed6f9e2a",
+      "task": "VOICE-002",
+      "seed": 71,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 364
+    },
+    {
+      "id": "0a97e7ca-e0a2-4a58-9eae-0f6c20461001",
+      "task": "VOICE-003",
+      "seed": 11,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 444
+    },
+    {
+      "id": "11e1133e-52ec-40d6-b3e1-b3ef8075fcdb",
+      "task": "VOICE-003",
+      "seed": 11,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 331
+    },
+    {
+      "id": "b8077032-06e4-4e25-8e9e-5f3b3f2685fc",
+      "task": "VOICE-003",
+      "seed": 11,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 354
+    },
+    {
+      "id": "451b4b2b-7557-4f9b-b434-ce89fda312bc",
+      "task": "VOICE-003",
+      "seed": 11,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 472
+    },
+    {
+      "id": "4a71f171-d3fd-4b40-ad97-bb5301941cb6",
+      "task": "VOICE-003",
+      "seed": 23,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 414
+    },
+    {
+      "id": "237e0988-5835-4290-9308-2fdfe0ef1bf2",
+      "task": "VOICE-003",
+      "seed": 23,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 307
+    },
+    {
+      "id": "933275be-9c6d-45f5-905a-a0932dcc9680",
+      "task": "VOICE-003",
+      "seed": 23,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 455
+    },
+    {
+      "id": "1353f082-77c3-4965-9386-06a2081f2a9a",
+      "task": "VOICE-003",
+      "seed": 23,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 450
+    },
+    {
+      "id": "66e47b72-9723-40fd-9114-b06b4b67abf4",
+      "task": "VOICE-003",
+      "seed": 37,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 333
+    },
+    {
+      "id": "034231ae-e4b9-493b-83d8-8c0d9b5fa078",
+      "task": "VOICE-003",
+      "seed": 37,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 275
+    },
+    {
+      "id": "620d497a-34ac-4d65-b5fb-716ffbd49960",
+      "task": "VOICE-003",
+      "seed": 37,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 426
+    },
+    {
+      "id": "750c4346-40d3-4267-a472-402d3f8a34d4",
+      "task": "VOICE-003",
+      "seed": 37,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 416
+    },
+    {
+      "id": "30be1b36-62c1-416c-abf5-9b4408e7c49b",
+      "task": "VOICE-003",
+      "seed": 53,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 604
+    },
+    {
+      "id": "aeaaff59-3117-43f7-b7f7-f8b1eaa3bb3b",
+      "task": "VOICE-003",
+      "seed": 53,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 374
+    },
+    {
+      "id": "7597a6d3-952b-44aa-82c8-5e6977ffaca0",
+      "task": "VOICE-003",
+      "seed": 53,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 389
+    },
+    {
+      "id": "06bc42f1-d181-4edc-be87-89455802558f",
+      "task": "VOICE-003",
+      "seed": 53,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 515
+    },
+    {
+      "id": "080af83b-aa72-4145-8162-039716b26bcb",
+      "task": "VOICE-003",
+      "seed": 71,
+      "mode": "healthy_control",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 400
+    },
+    {
+      "id": "69323e42-823f-4dc6-bba5-1b4880a850be",
+      "task": "VOICE-003",
+      "seed": 71,
+      "mode": "negative_control",
+      "outcome": "task_failed",
+      "strict_pass": false,
+      "reward": 0.2,
+      "duration_ms": 343
+    },
+    {
+      "id": "ce3b9bfe-0af4-4f30-943f-0d4b91e952f4",
+      "task": "VOICE-003",
+      "seed": 71,
+      "mode": "reference",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 421
+    },
+    {
+      "id": "130a7d6b-fd88-4d73-9245-7c7d75df1a85",
+      "task": "VOICE-003",
+      "seed": 71,
+      "mode": "oracle",
+      "outcome": "success",
+      "strict_pass": true,
+      "reward": 1,
+      "duration_ms": 332
+    }
+  ]
+}

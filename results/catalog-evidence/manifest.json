@@ -1,0 +1,7 @@
+{
+  "dataset_version": "dev-trajectories/1.0.0",
+  "redaction_policy_version": "public-events/1.0.0",
+  "exported": 400,
+  "invalid": 0,
+  "sha256": "a6b4f084545afd83deecb39bccc170769e248b427d48253ddc215b5686d621f3"
+}

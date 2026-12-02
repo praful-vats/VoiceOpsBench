@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "development-catalog-controls-v2",
+  "task_catalog": "VOICE-001 through VOICE-020",
+  "storage_profile": "sqlite",
+  "split": "dev",
+  "seeds": [11, 23, 37, 53, 71],
+  "modes": ["healthy_control", "negative_control", "reference", "oracle"],
+  "repetitions": 1,
+  "calls_per_window": 20,
+  "turns_per_call": 5,
+  "probe_windows": ["baseline", "verification", "sustain"],
+  "modeled_first_audio_p95_target_ms": 850,
+  "failed_turn_latency_penalty_ms": 2200,
+  "minimum_completion_rate": 0.99,
+  "provider_model_evaluation": "not_run",
+  "exclusions": []
+}

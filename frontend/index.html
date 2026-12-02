@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Line Test</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" href="/assets/execution.css">
+  <script src="/assets/dashboard.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to run viewer</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Workspace">
+      <a class="brand" href="#main" aria-label="Line Test home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Line Test<small>VOICE RELIABILITY</small></span>
+      </a>
+      <nav class="rail-nav" aria-label="Console">
+        <a href="#main" aria-current="location"><span class="nav-icon aperture" aria-hidden="true"></span>Run viewer</a>
+        <a href="#tasks"><span class="nav-icon index-icon" aria-hidden="true"></span>Incidents</a>
+        <a href="#runs"><span class="nav-icon history-icon" aria-hidden="true"></span>Run history</a>
+        <a href="#method"><span class="nav-icon method-icon" aria-hidden="true"></span>How tests work</a>
+      </nav>
+      <div class="rail-status">
+        <span class="connection" id="connection" role="status">Connecting</span>
+        <span class="mono dim" id="version"></span>
+      </div>
+    </aside>
+
+    <main id="main" class="workspace">
+      <header class="topbar">
+        <div>Run viewer</div>
+        <div class="actions">
+          <button id="refresh" class="quiet" type="button">Refresh data</button>
+          <details id="operator" class="operator" hidden>
+            <summary>Operator access</summary>
+            <form id="operator-form">
+              <label for="token">Local operator token</label>
+              <input id="token" type="password" autocomplete="off" required>
+              <button class="primary" type="submit">Connect</button>
+              <p>Credentials stay in this tab.</p>
+            </form>
+          </details>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">Voice pipeline tests</h1>
+        <div class="intro-note">
+          <p>Replay simulated call failures. Select a stage to see its code, requests, and results.</p>
+          <a href="#tasks" class="text-link">Browse incidents <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section id="details" class="instrument" aria-labelledby="run-title">
+        <header class="case-head">
+          <div>
+            <div class="case-meta mono">
+              <span id="run-origin">SAVED TESTS</span>
+              <span class="divider">/</span>
+              <span id="run-tag">SELECT A RUN</span>
+            </div>
+            <h2 id="run-title" tabindex="-1">Loading saved runs</h2>
+            <p id="run-prompt"></p>
+          </div>
+          <div class="case-actions">
+            <div id="control-pair" class="segments" aria-label="Saved test mode" role="group" hidden>
+              <button type="button" data-mode="reference" aria-pressed="false">Reference repair</button>
+              <button type="button" data-mode="negative_control" aria-pressed="false">No repair</button>
+            </div>
+            <div class="actions">
+              <button id="retry-trace" type="button" hidden>Reconnect trace</button>
+              <button id="cancel-run" class="danger" type="button" hidden>Cancel run</button>
+              <button id="download" class="quiet" type="button" hidden>Export trace <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+        </header>
+
+        <p id="run-subtitle" class="run-meta mono" role="status"></p>
+        <div id="run-details" hidden>
+          <div id="trace-summary" class="outcome-band" aria-label="Run progression" hidden></div>
+          <section class="execution-workspace" aria-label="Run diagram and replay">
+            <div class="execution-toolbar">
+              <h3>Run diagram</h3>
+              <div class="actions" aria-label="Diagram view">
+                <button type="button" data-depth="system" aria-pressed="true">System</button>
+                <button type="button" data-depth="component" aria-pressed="false">Component</button>
+                <button type="button" data-depth="operation" aria-pressed="false">Operation</button>
+                <button type="button" data-depth="implementation" aria-pressed="false">Source</button>
+                <button type="button" data-depth="state" aria-pressed="false">State</button>
+              </div>
+            </div>
+            <div class="execution-grid">
+              <nav id="execution-tree" class="execution-tree" aria-label="Execution structure"></nav>
+              <figure class="execution-figure">
+                <div class="execution-scroll">
+                  <svg id="execution-canvas" viewBox="0 0 930 414" role="group" aria-label="Voice pipeline and test components"></svg>
+                </div>
+                <figcaption class="execution-caption">
+                  <span id="canvas-sample" class="mono"></span>
+                  <span class="canvas-legend"><span>Recorded path</span><span>System dependency</span><span>Recorded failure</span></span>
+                  <span>Arcs show recorded retries for the sampled turn. Each queue line represents up to 30 waiting jobs.</span>
+                </figcaption>
+              </figure>
+              <aside class="microscope" aria-labelledby="microscope-title">
+                <div class="microscope-head"><span class="mono">DETAILS</span><h3 id="microscope-title">Run</h3></div>
+                <div id="microscope-content"></div>
+              </aside>
+            </div>
+            <div id="replay" class="replay execution-replay" hidden>
+              <div class="actions">
+                <button id="replay-play" type="button">Replay</button>
+                <button id="replay-back" type="button">Back</button>
+                <button id="replay-step" type="button">Step</button>
+                <label class="sr" for="replay-speed">Playback speed</label>
+                <select id="replay-speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option><option value="2">2×</option></select>
+                <label class="sr" for="replay-cursor">Replay position</label>
+                <input id="replay-cursor" type="range" min="0" value="0">
+                <output id="replay-position" for="replay-cursor" class="mono"></output>
+              </div>
+              <div class="actions replay-jumps">
+                <button type="button" data-jump="fault">Jump to fault</button>
+                <button type="button" data-jump="repair">Jump to repair</button>
+                <button type="button" data-jump="verification">Jump to verification</button>
+                <button type="button" id="pin-position">Pin state</button>
+                <button type="button" id="clear-position" hidden>Clear pin</button>
+              </div>
+              <div id="pinned-state" class="pinned-state" hidden></div>
+            </div>
+          </section>
+          <div class="readout">
+            <section class="signal" aria-labelledby="signal-title">
+              <details class="stage-telemetry">
+              <summary id="signal-title">Stage measurements</summary>
+              <div class="phase-strip" aria-label="Test window" role="group">
+                <button type="button" data-phase="baseline" aria-pressed="true">Baseline</button>
+                <button type="button" data-phase="verification" aria-pressed="false">Verification</button>
+                <button type="button" data-phase="sustain" aria-pressed="false">Sustain</button>
+              </div>
+              <figure id="signal-board" class="signal-board">
+                <figcaption class="signal-legend mono"><span>Voice path</span><span>Control and verification</span></figcaption>
+                <ol id="signal-nodes" class="signal-nodes" aria-label="Voice request path"></ol>
+                <div id="control-nodes" class="control-nodes" aria-label="Controller and verifier"></div>
+              </figure>
+              <div id="signal-detail" class="signal-detail"></div>
+              <p class="signal-key mono" id="signal-key"></p>
+              </details>
+            </section>
+            <section class="verdict" aria-labelledby="verdict-title">
+              <header class="section-head"><div><h3 id="verdict-title">Verification results</h3>
+              <p>The verifier checks new test calls after the repair window.</p></div></header>
+              <div id="grade"></div>
+              <details class="provenance" id="provenance" hidden>
+                <summary>Run metadata</summary>
+                <dl id="provenance-fields"></dl>
+              </details>
+              <a class="text-link" href="#method">How grading works <span aria-hidden="true">↗</span></a>
+            </section>
+          </div>
+
+          <div class="evidence-grid">
+            <section class="probe-panel" aria-labelledby="probe-title">
+              <header class="section-head"><div><h3 id="probe-title">Turn completion and latency</h3>
+              <p>First audio p95 · modeled milliseconds</p></div></header>
+              <figure id="plot" class="plot" hidden>
+                <figcaption class="probe-legend mono"><span>◆ Modeled p95</span><span id="probe-target"></span></figcaption>
+                <canvas id="probe-chart" role="img" aria-label="First audio p95 by workload window"></canvas>
+              </figure>
+              <div id="metrics"></div>
+            </section>
+            <section class="trace-panel" aria-labelledby="trace-title">
+              <header class="section-head"><div><h3 id="trace-title">Run trace</h3>
+              <p>Controller timestamps and recorded payloads.</p></div>
+              <label class="sr" for="event-kind">Event type</label><select id="event-kind"><option value="">All events</option></select></header>
+              <figure id="event-raster" class="event-raster" hidden>
+                <canvas id="event-chart" role="img" aria-label="Recorded events by type and elapsed time"></canvas>
+                <figcaption class="raster-caption mono">Wall clock from run start</figcaption>
+              </figure>
+              <div id="timeline" class="timeline" aria-label="Run events"></div>
+            </section>
+          </div>
+          <details id="comparison" class="comparison" hidden>
+            <summary>Compare runs</summary>
+            <div id="comparison-content"></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="browse-grid">
+        <section class="catalog" id="tasks" aria-labelledby="catalog-title">
+          <header class="section-head"><div><h2 id="catalog-title">Incidents</h2><p id="task-count">Loading incidents.</p></div></header>
+          <div class="filters">
+            <label class="sr" for="search">Search incidents</label><input id="search" type="search" placeholder="Search by name, task ID, or symptom">
+            <label class="sr" for="difficulty">Difficulty</label><select id="difficulty"><option value="">All difficulties</option></select>
+          </div>
+          <div id="task-list" class="task-list" aria-label="Incidents"></div>
+          <div id="task-detail" hidden tabindex="-1"></div>
+          <form id="run-form" class="run-form" hidden>
+            <label>Mode <select id="mode"><option value="reference">Reference repair</option><option value="negative_control">No repair</option></select></label>
+            <label>Seed <select id="seed"></select></label>
+            <button class="primary" id="start-run" type="submit">Start live run</button>
+          </form>
+          <p id="read-only" class="footnote" hidden>Read-only mode. You can replay saved runs.</p>
+        </section>
+
+        <section class="history" id="runs" aria-labelledby="history-title">
+          <header class="section-head"><div><h2 id="history-title">Local run history</h2><p id="run-count">Loading local runs.</p></div>
+          <label class="sr" for="run-filter">Filter run status</label><select id="run-filter"><option value="">All outcomes</option><option value="pass">Strict pass</option><option value="fail">Graded failure</option><option value="ungraded">Ungraded</option></select></header>
+          <div id="run-list"></div>
+        </section>
+      </div>
+
+      <section class="method" id="method" aria-labelledby="method-title">
+        <header class="section-head"><div><h2 id="method-title">How tests work</h2></div></header>
+        <div class="method-grid">
+          <article><h3>Repeat the same fault</h3><p>The incident and seed determine the fault and test calls. The no-repair run shows what happens if the fault is left alone.</p></article>
+          <article><h3>Repair tools</h3><p>The reference repair reads metrics and uses the same tools available to an agent. Each configuration write checks the current revision. Tool requests and responses appear in the run trace.</p></article>
+          <article><h3>Check that recovery lasts</h3><p>The verifier sends two batches of new test calls. It checks the stored turn IDs, completion, latency, and the safety rules for the incident.</p></article>
+          <article><h3>Why failed turns count</h3><p id="penalty-note">Failed turns count against completion and receive the benchmark’s modeled latency penalty. Otherwise, latency over successful replies could look healthy while callers receive no audio.</p></article>
+        </div>
+        <div class="control-report">
+          <div><h3>Saved test results</h3><p id="archive-date">Recorded synthetic runs</p></div>
+          <dl id="control-summary"></dl>
+          <p id="model-note">Checking model results.</p>
+        </div>
+      </section>
+      <footer>Line Test <span class="divider">/</span> Simulated calls · modeled latency</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "line-test",
+  "version": "0.2.0-dev.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.22.3 <26"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test-integration": "node --test test/native.integration.mjs",
+    "start": "node src/cli.mjs serve",
+    "health": "node src/cli.mjs health",
+    "demo": "node src/cli.mjs run VOICE-001 11 reference",
+    "benchmark-smoke": "node src/cli.mjs benchmark",
+    "export": "node src/cli.mjs export",
+    "report": "node src/cli.mjs report",
+    "benchmark-all": "node src/cli.mjs benchmark-all"
+  }
+}

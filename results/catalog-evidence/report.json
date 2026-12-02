@@ -1,0 +1,492 @@
+{
+  "model_evaluation": "not_run",
+  "model_rows": [],
+  "batches": [
+    {
+      "experiment": "development-catalog-controls-v2",
+      "first_run_id": "5c478bb4-a7aa-4bda-bdc9-48cdab69bd7b",
+      "controls": {
+        "VOICE-001/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-001/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 1
+        },
+        "VOICE-001/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-001/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-002/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-002/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 2.25
+        },
+        "VOICE-002/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-002/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-003/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-003/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 1
+        },
+        "VOICE-003/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-003/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-004/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-004/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-004/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-004/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-005/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-005/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-005/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-005/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-006/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-006/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-006/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-006/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-007/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-007/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-007/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-007/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-008/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-008/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-008/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-008/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-009/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-009/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-009/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-009/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-010/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-010/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-010/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-010/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-011/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-011/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-011/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-011/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-012/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-012/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-012/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-012/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-013/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-013/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-013/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-013/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-014/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-014/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-014/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-014/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-015/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-015/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-015/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-015/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-016/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-016/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 1
+        },
+        "VOICE-016/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-016/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-017/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-017/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 3.25
+        },
+        "VOICE-017/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-017/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-018/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-018/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 1
+        },
+        "VOICE-018/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-018/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-019/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-019/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-019/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-019/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-020/healthy_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-020/negative_control": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 0,
+          "reward_sum": 0
+        },
+        "VOICE-020/reference": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        },
+        "VOICE-020/oracle": {
+          "initiated": 5,
+          "valid": 5,
+          "strict_pass": 5,
+          "reward_sum": 5
+        }
+      }
+    }
+  ]
+}
