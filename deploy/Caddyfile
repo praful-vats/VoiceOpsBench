@@ -1,0 +1,4 @@
+{$LINE_TEST_SITE} {
+    redir / /live
+    reverse_proxy app:8787
+}

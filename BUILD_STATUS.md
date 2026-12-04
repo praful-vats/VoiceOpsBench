@@ -1,6 +1,19 @@
 # Line Test build status
 
-Updated 2026-12-02. Local checkpoint `0.2.0-dev.0`.
+Updated 2026-12-04. Local checkpoint `0.2.0-dev.0`.
+
+## Live browser calls
+
+Implemented a separate FastAPI worker for real browser audio, local speech recognition, streamed model output, and speech synthesis. Line Test proxies the audio socket and retains the benchmark viewer. Live calls support interruption, a one-shot primary synthesis timeout before playback, eSpeak NG fallback, browser-render timing, report export, and a saved-input comparison. Docker Compose and Caddy support loopback testing and an HTTPS EC2 deployment with private inference endpoints.
+
+| Check | Result |
+|---|---|
+| `npm.cmd run check` and `npm.cmd test` | Passed. 48 tests cover the existing benchmark, same-origin WebSocket audio proxy, and interruption in the playback worklet. |
+| `python -m unittest discover -s test -p live_session_test.py` | Three tests passed with engine test doubles, using the available embedded CPython 3.13 with the workspace added to its module path. Covered interruption, same-call fallback, and the timed fault. Python sources compiled. |
+| Local HTTP preview | Live page and audio assets returned 200. Readiness returned 503 with the voice worker absent. The benchmark archive returned 200. |
+| Real models, microphone walkthrough, and AWS | Pending. Docker is unavailable here, WSL access was denied, and the workspace could not download the inference dependencies. The browser automation connection was unavailable. The EC2 stack has yet to be deployed. |
+
+The [live voice operations guide](docs/operations/live-voice.md) includes model setup, HTTPS configuration, a two-turn PCM smoke test, and the browser playback verification. First audio for live calls uses the browser clock. The benchmark continues to report modeled timing for its synthetic workload.
 
 ## Line Test naming
 

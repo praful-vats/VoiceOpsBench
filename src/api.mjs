@@ -8,18 +8,25 @@ import { publicManifest } from './artifacts.mjs';
 import { TASKS, DEV_SEEDS } from './tasks.mjs';
 import { loadRecordings } from './recordings.mjs';
 import { executionSources } from './execution.mjs';
+import { liveProxy } from './live-proxy.mjs';
 
 const ID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const MAX_BODY = 2048;
 const MAX_TRACE = 1_048_576;
 const DASHBOARD = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
+  ['/benchmarks', ['index.html', 'text/html; charset=utf-8']],
   ['/assets/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
   ['/assets/dashboard.js', ['dashboard.js', 'text/javascript; charset=utf-8']],
   ['/assets/inspection.js', ['inspection.js', 'text/javascript; charset=utf-8']],
   ['/assets/execution-model.js', ['execution-model.js', 'text/javascript; charset=utf-8']],
   ['/assets/execution-view.js', ['execution-view.js', 'text/javascript; charset=utf-8']],
   ['/assets/execution.css', ['execution.css', 'text/css; charset=utf-8']],
+  ['/live', ['live.html', 'text/html; charset=utf-8']],
+  ['/assets/live.css', ['live.css', 'text/css; charset=utf-8']],
+  ['/assets/live.js', ['live.js', 'text/javascript; charset=utf-8']],
+  ['/assets/voice-worklet.js', ['voice-worklet.js', 'text/javascript; charset=utf-8']],
+  ['/assets/live-cases.js', ['live-cases.js', 'text/javascript; charset=utf-8']],
 ]);
 
 function send(response, status, value) {
@@ -51,11 +58,22 @@ function matches(header, token) {
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
-export function api({ root, token = null, concurrency = 2 }) {
+export function api({ root, token = null, concurrency = 2, voiceUrl = null, publicOrigin = null }) {
   if (token !== null) {
     check(typeof token === 'string' && /^[A-Za-z0-9_-]{32,128}$/.test(token), 'invalid_argument', 'Invalid operator token.');
   }
   integer(concurrency, 1, 2, 'concurrency');
+  const voiceTarget = voiceUrl && new URL(voiceUrl);
+  if (voiceTarget && (voiceTarget.protocol !== 'http:' || voiceTarget.username || voiceTarget.password)) {
+    throw new Error('Expected a private HTTP voice worker URL.');
+  }
+  if (publicOrigin && (new URL(publicOrigin).origin !== publicOrigin || !publicOrigin.startsWith('https://'))) {
+    throw new Error('Expected a canonical HTTPS public origin.');
+  }
+  function originAllowed(request, required = false) {
+    const origin = request.headers.origin;
+    return origin ? origin === (publicOrigin ?? 'http://' + request.headers.host) : !required;
+  }
   mkdirSync(root, { recursive: true, mode: 0o700 });
   // Keep the dashboard matched to this process's API if files change on disk.
   const dashboard = new Map([...DASHBOARD].map(([path, [file, contentType]]) =>
@@ -132,7 +150,7 @@ export function api({ root, token = null, concurrency = 2 }) {
     const url = new URL(request.url, 'http://127.0.0.1');
     const path = url.pathname;
     const method = request.method;
-    if (request.headers.origin && request.headers.origin !== 'http://' + request.headers.host) {
+    if (!originAllowed(request)) {
       return failure(response, 403, 'origin_denied');
     }
     if (method === 'GET' && dashboard.has(path)) {
@@ -141,11 +159,23 @@ export function api({ root, token = null, concurrency = 2 }) {
         'Content-Type': contentType,
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-store',
-        'Content-Security-Policy': "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+        'Content-Security-Policy': "default-src 'self'; connect-src 'self'" +
+          (path === '/live' ? ' ' + (publicOrigin?.replace('https:', 'wss:') ?? 'ws://localhost:* ws://127.0.0.1:*') : '') +
+          "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
       });
       return response.end(contents);
     }
     if (method === 'GET' && path === '/healthz') return send(response, 200, { status: 'ok' });
+    if (method === 'GET' && path === '/live/health') {
+      let ready = false;
+      if (voiceTarget && !draining) {
+        try {
+          const result = await fetch(new URL('/live/health', voiceTarget), { signal: AbortSignal.timeout(1500) });
+          ready = result.ok && (await result.json()).ready === true;
+        } catch {}
+      }
+      return send(response, ready ? 200 : 503, { ready });
+    }
     if (method === 'GET' && path === '/v1/execution-sources') return send(response, 200, executionSources);
     if (method === 'GET' && path === '/v1/tasks') {
       return send(response, 200, { tasks: TASKS, development_seeds: DEV_SEEDS,
@@ -225,10 +255,12 @@ export function api({ root, token = null, concurrency = 2 }) {
       return failure(response, 500, 'api_error');
     });
   });
+  const disconnectCalls = liveProxy(server, voiceTarget, (request, required) => !draining && originAllowed(request, required));
   return {
     server,
     async drain() {
       draining = true;
+      disconnectCalls();
       const active = [...running.values()];
       for (const session of active) session.cancellation.abort(new Error('Server shut down.'));
       await Promise.all(active.map(({ job }) => job));
@@ -237,11 +269,13 @@ export function api({ root, token = null, concurrency = 2 }) {
 }
 
 export async function serve(root) {
-  const server = api({ root, token: process.env.VOICEOPSBENCH_OPERATOR_TOKEN ?? null });
+  const server = api({ root, token: process.env.VOICEOPSBENCH_OPERATOR_TOKEN ?? null,
+    voiceUrl: process.env.LINE_TEST_VOICE_URL, publicOrigin: process.env.LINE_TEST_PUBLIC_ORIGIN });
   const port = integer(Number(process.env.VOICEOPSBENCH_PORT ?? 8787), 1024, 65535, 'HTTP port');
+  const bind = choice(process.env.LINE_TEST_BIND ?? '127.0.0.1', ['127.0.0.1', '0.0.0.0'], 'bind address');
   await new Promise((ready, reject) => {
     server.server.once('error', reject);
-    server.server.listen(port, '127.0.0.1', ready);
+    server.server.listen(port, bind, ready);
   });
   console.log('Line Test: http://127.0.0.1:' + port);
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, async () => {

@@ -32,6 +32,10 @@ node src/cli.mjs run VOICE-003 37 negative_control
 node src/cli.mjs run VOICE-020 11 reference
 ```
 
+## Live browser calls
+
+The **Live calls** page captures microphone audio, transcribes it, runs a local model, and streams speech back to the browser. The caller can interrupt a reply or arm a primary speech-engine timeout. The call trace shows routing and measured browser playback, and saved inputs can be replayed with or without the timeout. See the [local and AWS setup guide](docs/operations/live-voice.md) to start the keyless model stack. The incident catalog uses seeded workloads and modeled latency.
+
 ## PostgreSQL and Redis
 
 `npm run test-integration` starts a fresh PostgreSQL cluster and Redis process on loopback, provisions isolated test credentials, runs simultaneous reference and noop VOICE-001 attempts, then shuts down the two processes it started. It never connects to or reconfigures the existing Windows services. The test expects `initdb`, `postgres`, `psql` and `redis-server`; use `VOICEOPSBENCH_PG_BIN` and `VOICEOPSBENCH_REDIS_SERVER` to point to their installed locations. The harness keeps the synthetic PostgreSQL data and run artifacts in its test directory for operator review. Use a supported Redis release for new environments.

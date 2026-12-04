@@ -1,0 +1,10 @@
+.git
+.local
+models
+node_modules
+results/local
+integrations/hud/.venv
+**/__pycache__
+*.zip
+.env
+.env.*

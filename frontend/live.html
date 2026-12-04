@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131412">
+  <title>Live calls · Line Test</title>
+  <link rel="stylesheet" href="/assets/live.css">
+  <script type="module" src="/assets/live.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/live">Line Test<span>.</span></a>
+    <nav aria-label="Primary"><a href="/live" aria-current="page">Live calls</a><a href="/benchmarks">Benchmarks ↗</a></nav>
+  </header>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Live calls</h1>
+        <p>Talk to the agent, interrupt a reply, or fail the primary voice. Inspect the call as it happens.</p>
+      </div>
+      <span id="availability" class="status" role="status">Checking voice engines</span>
+    </header>
+    <div class="workspace">
+      <section class="conversation" aria-labelledby="conversation-heading">
+        <header class="panel-head">
+          <div><h2 id="conversation-heading">Conversation</h2><p id="call-state" role="status">Ready to connect when the engines are up.</p></div>
+          <button id="start" class="primary" type="button" disabled>Start call</button>
+          <button id="end" type="button" hidden>End call</button>
+        </header>
+        <div id="conversation" class="transcript" tabindex="0" aria-label="Call transcript">
+          <div class="empty" id="empty"><p>Try asking the agent to remember an order number.</p><p>Correct it mid-reply, then test whether it remembers after switching voices.</p></div>
+        </div>
+        <footer class="call-tools">
+          <button id="fault" type="button" disabled>Fail primary on next reply</button>
+          <button id="export" type="button" disabled>Export call</button>
+        </footer>
+      </section>
+      <aside class="details" aria-labelledby="trace-heading">
+        <header class="panel-head">
+          <div><h2 id="trace-heading">Call trace</h2><p id="call-id">No active call</p></div>
+        </header>
+        <dl class="readings">
+          <div><dt>First audio</dt><dd id="latency">—</dd></div>
+          <div><dt>Voice engine</dt><dd id="engine">—</dd></div>
+          <div><dt>Completed turns</dt><dd id="completed">—</dd></div>
+        </dl>
+        <ol id="events" class="events" aria-label="Recorded call events"></ol>
+        <p class="caption">First audio runs from the last detected speech frame to browser playback. Event times are measured on the server.</p>
+      </aside>
+    </div>
+    <section class="cases" aria-labelledby="cases-heading">
+      <div><h2 id="cases-heading">Saved input</h2><p id="case-status" role="status">Save the last question in this browser and replay it in a fresh call.</p></div>
+      <div class="case-controls">
+        <button id="save" type="button" disabled>Save last question</button>
+        <button id="replay" type="button" disabled>Replay saved question</button>
+        <button id="replay-fault" type="button" disabled>Replay with primary timeout</button>
+        <button id="forget" type="button" hidden>Remove</button>
+      </div>
+      <table id="comparison" hidden>
+        <caption>Results for the same saved input</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Voice engine</th><th scope="col">First audio</th><th scope="col">Outcome</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <p class="privacy">Microphone audio is processed during the call. Saving a question stores its audio in this browser. Export includes the call transcript and timing.</p>
+  </main>
+</body>
+</html>
