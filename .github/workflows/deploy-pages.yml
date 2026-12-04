@@ -22,7 +22,7 @@ jobs:
 
       - name: Prepare static frontend for GitHub Pages
         run: |
-          EC2_IP="16.179.18.47"
+          EC2_IP="3.105.249.225"
           BACKEND_HOST="${EC2_IP}.sslip.io"
           mkdir -p dist
           cp -r frontend/* dist/
