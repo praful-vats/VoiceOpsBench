@@ -3,6 +3,7 @@ services:
     image: caddy:2.10.0-alpine
     environment:
       LINE_TEST_SITE: ${LINE_TEST_SITE:-http://localhost}
+      LINE_TEST_CORS_ORIGIN: ${LINE_TEST_CORS_ORIGIN:-${LINE_TEST_PUBLIC_ORIGIN:-disabled.invalid}}
     ports:
       - "${LINE_TEST_HTTP_BIND:-127.0.0.1:8787}:80"
       - "${LINE_TEST_HTTPS_BIND:-127.0.0.1:8843}:443"
@@ -18,7 +19,8 @@ services:
       dockerfile: deploy/app.Dockerfile
     environment:
       LINE_TEST_BIND: 0.0.0.0
-      LINE_TEST_PUBLIC_ORIGIN: ${LINE_TEST_PUBLIC_ORIGIN:-}
+      LINE_TEST_SITE: ${LINE_TEST_SITE:-}
+      LINE_TEST_PUBLIC_ORIGIN: ${LINE_TEST_CORS_ORIGIN:-${LINE_TEST_PUBLIC_ORIGIN:-}}
       LINE_TEST_VOICE_URL: http://voice:8765
     volumes:
       - artifacts:/var/lib/line-test

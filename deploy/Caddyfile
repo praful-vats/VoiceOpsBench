@@ -1,4 +1,25 @@
 {$LINE_TEST_SITE} {
+    @api path /live/health /v1/*
+    @cors {
+        path /live/health /v1/*
+        header Origin {$LINE_TEST_CORS_ORIGIN:disabled.invalid}
+    }
+    @preflight {
+        method OPTIONS
+        path /live/health /v1/*
+        header Origin {$LINE_TEST_CORS_ORIGIN:disabled.invalid}
+        header Access-Control-Request-Method GET
+        header Access-Control-Request-Method POST
+    }
+
+    header @api +Vary Origin
+    header @cors {
+        Access-Control-Allow-Origin {$LINE_TEST_CORS_ORIGIN:disabled.invalid}
+        Access-Control-Allow-Methods "GET, POST, OPTIONS"
+        Access-Control-Allow-Headers "Authorization, Content-Type, Last-Event-ID"
+    }
+    respond @preflight 204
+
     redir / /live
     reverse_proxy app:8787
 }

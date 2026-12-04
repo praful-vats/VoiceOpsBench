@@ -16,6 +16,7 @@ const MAX_TRACE = 1_048_576;
 const DASHBOARD = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/benchmarks', ['index.html', 'text/html; charset=utf-8']],
+  ['/benchmarks.html', ['index.html', 'text/html; charset=utf-8']],
   ['/assets/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
   ['/assets/dashboard.js', ['dashboard.js', 'text/javascript; charset=utf-8']],
   ['/assets/inspection.js', ['inspection.js', 'text/javascript; charset=utf-8']],
@@ -23,6 +24,9 @@ const DASHBOARD = new Map([
   ['/assets/execution-view.js', ['execution-view.js', 'text/javascript; charset=utf-8']],
   ['/assets/execution.css', ['execution.css', 'text/css; charset=utf-8']],
   ['/live', ['live.html', 'text/html; charset=utf-8']],
+  ['/live.html', ['live.html', 'text/html; charset=utf-8']],
+  ['/assets/config.js', ['config.js', 'text/javascript; charset=utf-8']],
+  ['/assets/deployment.js', ['deployment.js', 'text/javascript; charset=utf-8']],
   ['/assets/live.css', ['live.css', 'text/css; charset=utf-8']],
   ['/assets/live.js', ['live.js', 'text/javascript; charset=utf-8']],
   ['/assets/voice-worklet.js', ['voice-worklet.js', 'text/javascript; charset=utf-8']],
@@ -58,7 +62,7 @@ function matches(header, token) {
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
-export function api({ root, token = null, concurrency = 2, voiceUrl = null, publicOrigin = null }) {
+export function api({ root, token = null, concurrency = 2, voiceUrl = null, publicOrigin = null, siteOrigin = null }) {
   if (token !== null) {
     check(typeof token === 'string' && /^[A-Za-z0-9_-]{32,128}$/.test(token), 'invalid_argument', 'Invalid operator token.');
   }
@@ -67,12 +71,17 @@ export function api({ root, token = null, concurrency = 2, voiceUrl = null, publ
   if (voiceTarget && (voiceTarget.protocol !== 'http:' || voiceTarget.username || voiceTarget.password)) {
     throw new Error('Expected a private HTTP voice worker URL.');
   }
-  if (publicOrigin && (new URL(publicOrigin).origin !== publicOrigin || !publicOrigin.startsWith('https://'))) {
-    throw new Error('Expected a canonical HTTPS public origin.');
+  for (const origin of [siteOrigin, publicOrigin]) {
+    if (origin && (new URL(origin).origin !== origin || !origin.startsWith('https://'))) {
+      throw new Error('Expected a canonical HTTPS origin.');
+    }
   }
+  const websocketSources = siteOrigin ? siteOrigin.replace('https:', 'wss:') :
+    'ws://localhost:* ws://127.0.0.1:*' + (publicOrigin ? ' ' + publicOrigin.replace('https:', 'wss:') : '');
   function originAllowed(request, required = false) {
     const origin = request.headers.origin;
-    return origin ? origin === (publicOrigin ?? 'http://' + request.headers.host) : !required;
+    if (!origin) return !required;
+    return origin === (siteOrigin ?? 'http://' + request.headers.host) || origin === publicOrigin;
   }
   mkdirSync(root, { recursive: true, mode: 0o700 });
   // Keep the dashboard matched to this process's API if files change on disk.
@@ -160,7 +169,7 @@ export function api({ root, token = null, concurrency = 2, voiceUrl = null, publ
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-store',
         'Content-Security-Policy': "default-src 'self'; connect-src 'self'" +
-          (path === '/live' ? ' ' + (publicOrigin?.replace('https:', 'wss:') ?? 'ws://localhost:* ws://127.0.0.1:*') : '') +
+          (path === '/live' || path === '/live.html' ? ' ' + websocketSources : '') +
           "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
       });
       return response.end(contents);
@@ -269,8 +278,10 @@ export function api({ root, token = null, concurrency = 2, voiceUrl = null, publ
 }
 
 export async function serve(root) {
+  const site = process.env.LINE_TEST_SITE;
   const server = api({ root, token: process.env.VOICEOPSBENCH_OPERATOR_TOKEN ?? null,
-    voiceUrl: process.env.LINE_TEST_VOICE_URL, publicOrigin: process.env.LINE_TEST_PUBLIC_ORIGIN });
+    voiceUrl: process.env.LINE_TEST_VOICE_URL, publicOrigin: process.env.LINE_TEST_PUBLIC_ORIGIN,
+    siteOrigin: site?.startsWith('https://') ? site : null });
   const port = integer(Number(process.env.VOICEOPSBENCH_PORT ?? 8787), 1024, 65535, 'HTTP port');
   const bind = choice(process.env.LINE_TEST_BIND ?? '127.0.0.1', ['127.0.0.1', '0.0.0.0'], 'bind address');
   await new Promise((ready, reject) => {

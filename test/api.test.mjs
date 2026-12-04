@@ -9,7 +9,7 @@ import { api } from '../src/api.mjs';
 import { buildExecution, relatedEntries, sourceMatch, stateDelta } from '../frontend/execution-model.js';
 
 async function open(context, token = null) {
-  const app = api({ root: mkdtempSync(join(tmpdir(), 'voiceopsbench-api-')), token });
+  const app = api({ root: mkdtempSync(join(tmpdir(), 'voiceopsbench-api-')), token, publicOrigin: '' });
   await once(app.server.listen(0, '127.0.0.1'), 'listening');
   context.after(async () => {
     await app.drain();
@@ -37,7 +37,10 @@ test('root serves the dashboard and its assets with operator authentication enab
 
 test('read-only API serves metadata and rejects mutation by default', async (context) => {
   const request = await open(context);
-  assert.equal((await request('/healthz')).status, 200);
+  const health = await request('/healthz');
+  assert.equal(health.status, 200);
+  const sameOrigin = { Origin: new URL(health.url).origin };
+  assert.equal((await request('/v1/tasks', { headers: sameOrigin })).status, 200);
   const catalog = await (await request('/v1/tasks')).json();
   assert.equal(catalog.reference_enabled, false);
   assert.equal(catalog.tasks.length, 20);

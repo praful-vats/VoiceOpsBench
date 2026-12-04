@@ -11,6 +11,7 @@
     "check": "node scripts/check.mjs",
     "test": "node --test test/*.test.mjs",
     "test-integration": "node --test test/native.integration.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "node src/cli.mjs serve",
     "health": "node src/cli.mjs health",
     "demo": "node src/cli.mjs run VOICE-001 11 reference",

@@ -15,7 +15,7 @@ async function listen(server) {
   return '127.0.0.1:' + server.address().port;
 }
 
-test('live call transport serves health and proxies same-origin media upgrades', async (context) => {
+test('live call transport accepts the HTTPS site and split frontend origins', { timeout: 12_000 }, async (context) => {
   const worker = createServer((req, res) => {
     assert.equal(req.url, '/live/health');
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -36,30 +36,34 @@ test('live call transport serves health and proxies same-origin media upgrades',
   const application = api({
     root: mkdtempSync(join(tmpdir(), 'line-test-')),
     voiceUrl: 'http://' + target,
-    publicOrigin: 'https://line-test.example',
+    siteOrigin: 'https://line-test.example',
+    publicOrigin: 'https://pages.example',
   });
   const host = await listen(application.server);
   context.after(async () => {
     await application.drain();
     await Promise.all([application.server, worker].map((server) => new Promise((resolve) => server.close(resolve))));
   });
-  const health = await fetch('http://' + host + '/live/health');
-  assert.deepEqual(await health.json(), { ready: true });
-  const live = await fetch('http://' + host + '/live');
+  const live = await fetch('http://' + host + '/live.html');
   assert.match(await live.text(), /Start call/);
   assert.match(live.headers.get('content-security-policy'), /wss:\/\/line-test\.example/);
-  const benchmarks = await fetch('http://' + host + '/benchmarks');
+  const benchmarks = await fetch('http://' + host + '/benchmarks.html');
   assert.match(await benchmarks.text(), /Voice pipeline tests/);
   const bad = new WebSocket('ws://' + host + '/live/ws', { headers: { Origin: 'https://other.example' } });
   await once(bad, 'error');
   assert.equal(upgrades, 0);
-  const call = new WebSocket('ws://' + host + '/live/ws', { headers: { Origin: 'https://line-test.example' } });
-  call.binaryType = 'arraybuffer';
-  const [event] = await once(call, 'message');
-  assert.deepEqual([...new Uint8Array(event.data)], [40, 1, 20, 2]);
-  assert.equal(upgrades, 1);
-  call.send(new Uint8Array(640));
-  await once(call, 'close');
+  for (const Origin of ['https://line-test.example', 'https://pages.example']) {
+    const headers = { Origin };
+    const health = await fetch('http://' + host + '/live/health', { headers });
+    assert.deepEqual(await health.json(), { ready: true });
+    const call = new WebSocket('ws://' + host + '/live/ws', { headers });
+    call.binaryType = 'arraybuffer';
+    const [event] = await once(call, 'message');
+    assert.deepEqual([...new Uint8Array(event.data)], [40, 1, 20, 2]);
+    call.send(new Uint8Array(640));
+    await once(call, 'close');
+  }
+  assert.equal(upgrades, 2);
 });
 
 test('audio worklet drops interrupted samples and reports real render offsets', () => {

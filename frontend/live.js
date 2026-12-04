@@ -1,4 +1,5 @@
 import { savedQuestion } from './live-cases.js';
+import { apiUrl, callConnectTimeoutMs, healthTimeoutMs, voiceSocketUrl } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 const describe = {
@@ -37,7 +38,7 @@ function controls() {
 
 async function refresh() {
   try {
-    const response = await fetch('/live/health', { signal: AbortSignal.timeout(4000) });
+    const response = await fetch(apiUrl('/live/health'), { signal: AbortSignal.timeout(healthTimeoutMs) });
     ready = response.ok && (await response.json()).ready === true;
   } catch {
     ready = false;
@@ -306,21 +307,19 @@ async function start(replaying = false, replayFault = false) {
         return;
       }
     }
-    await current.context.audioWorklet.addModule('/assets/voice-worklet.js');
+    await current.context.audioWorklet.addModule(new URL('./voice-worklet.js', import.meta.url));
     if (connection !== current) return;
     current.node = new AudioWorkletNode(current.context, 'voice-line', { outputChannelCount: [1] });
     current.node.port.onmessage = ({ data }) => playback(current, data);
     current.node.connect(current.context.destination);
     if (current.stream) current.context.createMediaStreamSource(current.stream).connect(current.node);
-    const url = new URL('/live/ws', location.href);
-    url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const socket = current.socket = new WebSocket(url);
+    const socket = current.socket = new WebSocket(voiceSocketUrl());
     socket.binaryType = 'arraybuffer';
     socket.addEventListener('message', (message) => receive(current, message));
     socket.addEventListener('close', ({ reason }) => {
       end(current, reason || (current.callId ? 'Call disconnected.' : 'The voice line could not connect. Try again.'));
     });
-    current.deadline = setTimeout(() => end(current, 'The voice line did not start in time.'), 12_000);
+    current.deadline = setTimeout(() => end(current, 'The voice line did not start in time.'), callConnectTimeoutMs);
     socket.addEventListener('message', () => {
       if (current.callId) clearTimeout(current.deadline);
     });

@@ -17,18 +17,72 @@ curl -f http://localhost:8787/live/health
 
 Once ready, open [Line Test Live](http://localhost:8787/live). The root goes to the live call page, and the benchmark console is at `/benchmarks`. The first public release admits one 180-second call at a time, with a ceiling of 12 accepted starts per minute. Start with one x86-64 Linux EC2 instance that has enough RAM to hold all models. Measure CPU headroom and browser playback latency before choosing instance size or concurrency for a wider audience.
 
-## Serve a public HTTPS origin
+## Deploy the backend on EC2
 
-On the EC2 host, use a domain whose DNS resolves to the instance. Allow public inbound TCP 80 and 443 in its security group for Caddy and certificate issuance. Restrict any management access to your own administration channel. Choose a fixed EC2 address or update DNS when the instance address changes. Set the following values in the Compose environment on the host, using your real domain.
+The public deployment uses [GitHub Pages](https://praful-vats.github.io/VoiceOpsBench/) for the browser UI and [EC2](https://3.105.249.225.sslip.io) for the API and voice WebSocket.
+
+1. Associate an Elastic IP with an Ubuntu EC2 instance, install Docker Engine with Compose and Python, and clone the repository into `~/VoiceOpsBench`. Use the address followed by `.sslip.io` as the Caddy hostname. For `3.105.249.225`, that is `3.105.249.225.sslip.io`.
+2. Allow inbound TCP 80 and 443 for Caddy and certificate issuance. Restrict SSH to your administration channel. Only Caddy publishes application ports.
+3. Download the models with `python3 live/prepare_models.py`. Start with at least 4 GB of RAM for the 1.1 GB `models/llm/model.gguf`, llama.cpp's runtime memory, ASR, TTS, and the rest of the stack. On a smaller instance, use a 4 GB swapfile as a fallback. Swapping can increase latency, and memory needs still grow with model size and context.
+
+On an Ubuntu host with space for a 4 GB swapfile, run the following. It reuses an existing `/swapfile` and adds an entry for the next boot.
+
+```sh
+if [ ! -e /swapfile ]; then
+  sudo fallocate -l 4G /swapfile
+  sudo chmod 600 /swapfile
+  sudo mkswap /swapfile
+fi
+if ! swapon --show=NAME --noheadings | grep -Fxq /swapfile; then
+  sudo swapon /swapfile
+fi
+grep -Eq '^/swapfile[[:space:]]' /etc/fstab ||
+  printf '/swapfile none swap sw 0 0\n' | sudo tee -a /etc/fstab
+free -h
+```
+
+If llama.cpp exits with code 137, check whether Docker recorded an out-of-memory kill.
+
+```sh
+docker inspect --format '{{.State.OOMKilled}}' "$(docker compose ps -aq model)"
+```
+
+Set these values in `~/VoiceOpsBench/.env` for the split deployment. The Pages origin ends at the hostname, before the repository path.
 
 ```dotenv
-LINE_TEST_SITE=https://line-test.example.com
-LINE_TEST_PUBLIC_ORIGIN=https://line-test.example.com
+LINE_TEST_SITE=https://3.105.249.225.sslip.io
+LINE_TEST_CORS_ORIGIN=https://praful-vats.github.io
 LINE_TEST_HTTP_BIND=0.0.0.0:80
 LINE_TEST_HTTPS_BIND=0.0.0.0:443
 ```
 
-Start the stack with the same Compose command and check `https://your-domain/live/health`. Only Caddy publishes ports. Keep benchmark operator credentials outside the public app environment to leave benchmark mutations disabled. To reproduce a deployment, set `LINE_TEST_LLAMA_IMAGE` to the tested image digest and retain `models/manifest.json`.
+Compose applies the Pages origin to Caddy's API CORS rules and the app's HTTP and WebSocket origin checks. Existing deployments can use `LINE_TEST_PUBLIC_ORIGIN` as a fallback for `LINE_TEST_CORS_ORIGIN`. For a single-origin EC2 deployment, set the HTTPS site and port bindings and omit both extra-origin settings. Keep benchmark operator credentials outside the public app environment to leave benchmark mutations disabled. To reproduce a deployment, set `LINE_TEST_LLAMA_IMAGE` to the tested image digest and retain `models/manifest.json`.
+
+```sh
+docker compose config --quiet
+docker compose run --rm --no-deps edge caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+docker compose up --build -d
+curl -f https://3.105.249.225.sslip.io/live/health
+curl -i -X OPTIONS https://3.105.249.225.sslip.io/v1/runs \
+  -H 'Origin: https://praful-vats.github.io' \
+  -H 'Access-Control-Request-Method: POST' \
+  -H 'Access-Control-Request-Headers: authorization, content-type'
+```
+
+The preflight returns 204 with `Access-Control-Allow-Origin: https://praful-vats.github.io`.
+
+## Publish the frontend on GitHub Pages
+
+1. In the repository's **Settings → Pages**, select **GitHub Actions** as the publishing source.
+2. Set the repository Actions variable `LINE_TEST_BACKEND_ORIGIN` to the backend HTTPS origin. The workflow defaults to `https://3.105.249.225.sslip.io` when the variable is unset.
+3. Run **Deploy Frontend to GitHub Pages** or let a push to `main` trigger it. The workflow runs `npm run build:pages` and uploads `dist/`. The build writes the configured origin into `assets/deployment.js`. The frontend uses it for the API and derives its secure WebSocket URL from the same origin.
+4. Open [the Pages site](https://praful-vats.github.io/VoiceOpsBench/) and follow the browser checks below. The **Benchmarks** link should load the incident catalog from the EC2 API.
+
+To build the same artifact locally from a shell with Node installed, run:
+
+```sh
+LINE_TEST_BACKEND_ORIGIN=https://3.105.249.225.sslip.io npm run build:pages
+```
 
 ## Verify the deployed call path
 

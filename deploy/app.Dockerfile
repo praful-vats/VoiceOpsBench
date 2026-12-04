@@ -2,6 +2,7 @@ FROM node:25.9.0-bookworm-slim
 WORKDIR /app
 COPY package.json ./
 COPY src ./src
+COPY migrations ./migrations
 COPY frontend ./frontend
 COPY results/catalog-evidence ./results/catalog-evidence
 COPY results/execution-controls ./results/execution-controls

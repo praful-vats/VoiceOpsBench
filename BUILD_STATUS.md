@@ -2,6 +2,12 @@
 
 Updated 2026-12-04. Local checkpoint `0.2.0-dev.0`.
 
+## Split Pages and EC2 deployment
+
+The operator reported the GitHub Pages frontend and EC2 backend deployed at [VoiceOpsBench](https://praful-vats.github.io/VoiceOpsBench/) and [the EC2 endpoint](https://3.105.249.225.sslip.io). The repository now copies the SQL migrations into the app image, reads the Pages backend origin from one generated module, and shares the optional Pages origin between Caddy and the Node API through Compose. See the [deployment guide](docs/operations/live-voice.md).
+
+Verified `npm.cmd run check`, `npm.cmd test` (49 tests), the three Python live session tests, and `npm.cmd run build:pages` with the production backend origin. Docker and Caddy are unavailable in this workspace. The updated containers and public preflight response still need verification after deployment.
+
 ## Live browser calls
 
 Implemented a separate FastAPI worker for real browser audio, local speech recognition, streamed model output, and speech synthesis. Line Test proxies the audio socket and retains the benchmark viewer. Live calls support interruption, a one-shot primary synthesis timeout before playback, eSpeak NG fallback, browser-render timing, report export, and a saved-input comparison. Docker Compose and Caddy support loopback testing and an HTTPS EC2 deployment with private inference endpoints.
@@ -11,7 +17,7 @@ Implemented a separate FastAPI worker for real browser audio, local speech recog
 | `npm.cmd run check` and `npm.cmd test` | Passed. 48 tests cover the existing benchmark, same-origin WebSocket audio proxy, and interruption in the playback worklet. |
 | `python -m unittest discover -s test -p live_session_test.py` | Three tests passed with engine test doubles, using the available embedded CPython 3.13 with the workspace added to its module path. Covered interruption, same-call fallback, and the timed fault. Python sources compiled. |
 | Local HTTP preview | Live page and audio assets returned 200. Readiness returned 503 with the voice worker absent. The benchmark archive returned 200. |
-| Real models, microphone walkthrough, and AWS | Pending. Docker is unavailable here, WSL access was denied, and the workspace could not download the inference dependencies. The browser automation connection was unavailable. The EC2 stack has yet to be deployed. |
+| Real models, microphone walkthrough, and AWS | At this checkpoint, Docker was unavailable here, WSL access was denied, and the workspace could not download the inference dependencies. The browser automation connection was unavailable. |
 
 The [live voice operations guide](docs/operations/live-voice.md) includes model setup, HTTPS configuration, a two-turn PCM smoke test, and the browser playback verification. First audio for live calls uses the browser clock. The benchmark continues to report modeled timing for its synthetic workload.
 

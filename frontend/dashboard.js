@@ -1,3 +1,5 @@
+import { apiUrl } from './config.js';
+
 const [inspection, { renderExecution, renderComparison }, { compatibleControls, buildExecution, stateDelta }] = await Promise.all([
   import('./inspection.js'), import('./execution-view.js'), import('./execution-model.js'),
 ]).catch((error) => {
@@ -41,7 +43,7 @@ function notice(message = '') {
 async function request(path, { method = 'GET', body, signal, token = state.token } = {}) {
   const headers = token ? { Authorization: 'Bearer ' + token } : {};
   if (body) headers['Content-Type'] = 'application/json';
-  const response = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal });
+  const response = await fetch(apiUrl(path), { method, headers, body: body ? JSON.stringify(body) : undefined, signal });
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     const message = messages[data?.error?.code] ?? 'Request failed (' + response.status + ').';
