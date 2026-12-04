@@ -20,7 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-            - name: Prepare static frontend for GitHub Pages
+      - name: Prepare static frontend for GitHub Pages
         run: |
           EC2_IP="16.179.18.47"
           BACKEND_HOST="${EC2_IP}.sslip.io"
@@ -38,7 +38,6 @@ jobs:
           mv dist/index.html dist/benchmarks.html
           mv dist/index-live.html dist/index.html
           sed -i 's|href="./index.html"|href="./benchmarks.html"|g' dist/index.html dist/live.html
-
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
