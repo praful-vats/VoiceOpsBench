@@ -170,7 +170,7 @@ export function api({ root, token = null, concurrency = 2, voiceUrl = null, publ
         'Cache-Control': 'no-store',
         'Content-Security-Policy': "default-src 'self'; connect-src 'self'" +
           (path === '/live' || path === '/live.html' ? ' ' + websocketSources : '') +
-          "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+          "; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
       });
       return response.end(contents);
     }

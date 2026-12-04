@@ -30,7 +30,9 @@ test('local and Pages builds resolve API, WebSocket and static assets', async (c
   for (const name of ['index.html', 'live.html', 'benchmarks.html']) {
     const page = new URL(name, location);
     const html = await readFile(join(dist, name), 'utf8');
-    const references = [...html.matchAll(/(?:href|src)="([^"#][^"]*)"/g)];
+    assert.match(html, /rel="icon"[^>]*href="data:image\/png;base64,/);
+    const references = [...html.matchAll(/(?:href|src)="([^"#][^"]*)"/g)]
+      .filter(([, reference]) => !reference.startsWith('data:'));
     assert.ok(references.length);
     for (const [, reference] of references) {
       const path = new URL(reference, page).pathname;
