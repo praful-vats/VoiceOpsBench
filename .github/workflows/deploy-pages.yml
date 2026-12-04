@@ -20,23 +20,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare static frontend for GitHub Pages
+            - name: Prepare static frontend for GitHub Pages
         run: |
+          EC2_IP="16.179.18.47"
+          BACKEND_HOST="${EC2_IP}.sslip.io"
           mkdir -p dist
           cp -r frontend/* dist/
-          # Make asset and navigation links relative for /VoiceOpsBench/ subpath
           sed -i 's|/assets/|./|g' dist/index.html dist/live.html dist/live.js
           sed -i 's|href="/live"|href="./live.html"|g' dist/index.html dist/live.html
           sed -i 's|href="/benchmarks"|href="./index.html"|g' dist/live.html
-          # Point API and WebSocket calls to the EC2 HTTPS backend
-          sed -i "s|fetch('/live/health'|fetch('https://sslip.io'|g" dist/live.js
-          sed -i "s|new URL('/live/ws', location.href)|new URL('wss://16.179.18.47.sslip.io/live/ws')|g" dist/live.js
-          sed -i "s|fetch(path,|fetch(path.startsWith('/') ? 'https://sslip.io' + path : path,|g" dist/dashboard.js
-          # Serve live.html as the default landing page (matching Caddy's redir / /live)
+          sed -i "s|fetch('/live/health'|fetch('https://${BACKEND_HOST}/live/health'|g" dist/live.js
+          sed -i "s|AbortSignal.timeout(4000)|AbortSignal.timeout(15000)|g" dist/live.js
+          sed -i "s|new URL('/live/ws', location.href)|new URL('wss://${BACKEND_HOST}/live/ws')|g" dist/live.js
+          sed -i "s|12_000|30_000|g" dist/live.js
+          sed -i "s|fetch(path,|fetch(path.startsWith('/') ? 'https://${BACKEND_HOST}' + path : path,|g" dist/dashboard.js
           cp dist/live.html dist/index-live.html
           mv dist/index.html dist/benchmarks.html
           mv dist/index-live.html dist/index.html
           sed -i 's|href="./index.html"|href="./benchmarks.html"|g' dist/index.html dist/live.html
+
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
